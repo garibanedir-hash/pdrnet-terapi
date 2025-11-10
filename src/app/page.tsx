@@ -1,65 +1,125 @@
+"use client";
+
+import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
+
+const fadeIn = {
+  initial: { opacity: 0, y: 30 },
+  whileInView: { opacity: 1, y: 0 },
+  transition: { duration: 0.7, ease: "easeOut" },
+};
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen text-[#2F3E46] bg-gradient-to-b from-[#F0FDF9] via-[#E6FAF5] to-white">
+      
+      {/* HEADER */}
+      <header className="sticky top-0 z-40 bg-white/70 backdrop-blur-lg border-b border-slate-200/60 shadow-sm">
+        <div className="mx-auto max-w-7xl px-5 h-16 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-3">
+            <Image src="/logo.png" alt="PDRNet" width={45} height={45} className="rounded-full shadow-sm" />
+            <span className="font-semibold text-xl text-[#4A7C59]">PDRNet</span>
+          </Link>
+
+          <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
+            <a href="#how" className="hover:text-[#4A7C59] transition">Nasıl Çalışır</a>
+            <a href="#about" className="hover:text-[#4A7C59] transition">Hakkımızda</a>
+            <a href="#blog" className="hover:text-[#4A7C59] transition">Blog</a>
+            <a href="#faq" className="hover:text-[#4A7C59] transition">SSS</a>
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <Link href="/auth" className="px-5 py-2 rounded-xl text-sm font-medium border border-[#4A7C59]/40 text-[#4A7C59] hover:bg-[#EAF7F0] transition">
+              Giriş Yap
+            </Link>
+            <Link href="/auth" className="px-5 py-2 rounded-xl text-sm font-medium text-white bg-gradient-to-r from-[#4A7C59] to-[#6ABF69] shadow-md hover:opacity-90 transition">
+              Hemen Başla
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+      </header>
+
+      {/* HERO */}
+      <motion.section {...fadeIn} className="py-24 md:py-32 relative overflow-hidden">
+        <div className="mx-auto max-w-7xl px-5 grid md:grid-cols-2 gap-16 items-center">
+          <div>
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="text-4xl md:text-6xl font-semibold leading-tight"
+            >
+              <span className="text-[#4A7C59]">Gerçek huzur</span>,  
+              kendini keşfetmekle başlar.
+            </motion.h1>
+            <p className="mt-6 text-lg text-slate-600 max-w-md">
+              PDRNet, güvenli online danışmanlık deneyimiyle içsel dengeye ulaşmana yardımcı olur.  
+              Bilimsel, profesyonel ve insana dokunan bir yaklaşımla.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link href="/auth" className="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#4A7C59] to-[#6ABF69] text-white shadow-md hover:scale-105 transition">
+                Terapini Başlat
+              </Link>
+              <Link href="/auth" className="px-6 py-3 rounded-2xl border border-slate-300 hover:bg-white transition">
+                Danışman Ol
+              </Link>
+            </div>
+
+            <div className="mt-6 text-sm text-slate-500">
+              %100 Gizlilik • Bilimsel Yaklaşım • Profesyonel Destek
+            </div>
+          </div>
+
+          <div className="relative">
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src="/therapy.png"
+              alt="Terapi illüstrasyonu"
+              width={520}
+              height={520}
+              className="w-full max-w-lg mx-auto drop-shadow-2xl"
+              priority
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <div className="absolute -bottom-4 -left-4 h-28 w-28 rounded-3xl bg-[#A9D9AD]/50 blur-2xl -z-10" />
+            <div className="absolute -top-6 -right-6 h-24 w-24 rounded-3xl bg-[#8CC4C0]/50 blur-2xl -z-10" />
+          </div>
         </div>
-      </main>
-    </div>
+      </motion.section>
+
+      {/* HOW IT WORKS */}
+      <motion.section {...fadeIn} id="how" className="bg-white py-20 border-t border-slate-200/70">
+        <div className="mx-auto max-w-6xl px-5">
+          <h2 className="text-3xl font-semibold text-center mb-14 text-[#2F3E46]">
+            3 Adımda Destek Al
+          </h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              { title: 'İhtiyacını Belirle', desc: 'Kaygı, stres, ilişki gibi alanlarda hedefini seç.' },
+              { title: 'Danışmanını Seç', desc: 'Uzmanlık, fiyat ve şehir kriterlerine göre sana en uygun kişiyi bul.' },
+              { title: 'Görüşmeye Başla', desc: 'Güvenli platform üzerinden hemen ilk görüşmeni planla.' },
+            ].map((step, i) => (
+              <motion.div key={i} className="bg-[#F7FCFA] rounded-2xl p-8 border border-[#A9D9AD]/40 hover:shadow-md transition">
+                <div className="h-10 w-10 rounded-xl bg-[#A9D9AD]/60 text-[#2F3E46] grid place-items-center font-semibold">{i + 1}</div>
+                <h3 className="mt-4 font-semibold text-lg">{step.title}</h3>
+                <p className="mt-2 text-slate-600 text-sm">{step.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </motion.section>
+
+      {/* FOOTER */}
+      <footer className="bg-gradient-to-r from-[#E6FAF5] via-white to-[#E6FAF5] border-t border-slate-200/60 py-8">
+        <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-sm text-slate-600 gap-3">
+          <p>© {new Date().getFullYear()} <span className="font-semibold text-[#4A7C59]">PDRNet</span> • Profesyonel Psikolojik Danışma</p>
+          <div className="flex items-center gap-4">
+            <a href="#" className="hover:text-[#4A7C59] transition">Gizlilik</a>
+            <a href="#" className="hover:text-[#4A7C59] transition">KVKK</a>
+            <a href="#" className="hover:text-[#4A7C59] transition">İletişim</a>
+          </div>
+        </div>
+      </footer>
+    </main>
   );
 }
